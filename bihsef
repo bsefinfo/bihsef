@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiHSEF — Bosnian International Science and Engineering Fair</title>
+  <meta name="description" content="The Bosnian International Science & Engineering Fair (BiHSEF) is the first major STEM fair in Bosnia and Herzegovina, bringing together students to share innovative projects and ideas.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #111;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: #f6f7fb;
+    }
+
+    header img {
+      width: 240px;
+      max-width: 90%;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    section {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .countdown div {
+      background: #111;
+      color: white;
+      border-radius: 12px;
+      padding: 20px 25px;
+      width: 100px;
+    }
+
+    .countdown div span {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .countdown div small {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+
+    .cta {
+      margin-top: 40px;
+    }
+
+    .cta a {
+      background: #111;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .cta a:hover {
+      background: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: #f6f7fb;
+      color: #333;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="BiHSEF Logo">
+    <h1>BiHSEF 2025</h1>
+    <p>Bosnian International Science & Engineering Fair</p>
+  </header>
+
+  <section>
+    <h2>December 14, 2025 • Mostar, Bosnia and Herzegovina</h2>
+    <div class="countdown">
+      <div><span id="days">00</span><small>Days</small></div>
+      <div><span id="hours">00</span><small>Hours</small></div>
+      <div><span id="minutes">00</span><small>Minutes</small></div>
+      <div><span id="seconds">00</span><small>Seconds</small></div>
+    </div>
+
+    <div class="cta">
+      <a href="#">Register Soon</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 BiHSEF — Bosnian International Science & Engineering Fair</p>
+  </footer>
+
+  <script>
+    const countdown = () => {
+      const eventDate = new Date("December 14, 2025 00:00:00").getTime();
+      const now = new Date().getTime();
+      const gap = eventDate - now;
+
+      const second = 1000;
+      const minute = second * 60;
+      const hour = minute * 60;
+      const day = hour * 24;
+
+      const days = Math.floor(gap / day);
+      const hours = Math.floor((gap % day) / hour);
+      const minutes = Math.floor((gap % hour) / minute);
+      const seconds = Math.floor((gap % minute) / second);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    };
+
+    setInterval(countdown, 1000);
+  </script>
+</body>
+</html>
